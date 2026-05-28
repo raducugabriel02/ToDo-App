@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskr — To-Do App</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">taskr<span class="dot">.</span></h1>
+        <p class="date" id="currentDate"></p>
+      </div>
+
+      <div class="stats-section">
+        <div class="stat-card">
+          <div class="stat-number" id="statTotal">0</div>
+          <div class="stat-label">total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number accent" id="statActive">0</div>
+          <div class="stat-label">active</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number green" id="statDone">0</div>
+          <div class="stat-label">finalizate</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>progres azi</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="categories-section">
+        <div class="section-title">categorii</div>
+        <div class="category-list" id="categoryList">
+          <div class="category-item active" data-cat="all">
+            <span class="cat-dot" style="background:#a78bfa"></span>
+            <span class="cat-name">toate</span>
+            <span class="cat-count" id="catAll">0</span>
+          </div>
+          <div class="category-item" data-cat="work">
+            <span class="cat-dot" style="background:#60a5fa"></span>
+            <span class="cat-name">muncă</span>
+            <span class="cat-count" id="catWork">0</span>
+          </div>
+          <div class="category-item" data-cat="personal">
+            <span class="cat-dot" style="background:#34d399"></span>
+            <span class="cat-name">personal</span>
+            <span class="cat-count" id="catPersonal">0</span>
+          </div>
+          <div class="category-item" data-cat="shopping">
+            <span class="cat-dot" style="background:#fbbf24"></span>
+            <span class="cat-name">cumpărături</span>
+            <span class="cat-count" id="catShopping">0</span>
+          </div>
+          <div class="category-item" data-cat="health">
+            <span class="cat-dot" style="background:#f87171"></span>
+            <span class="cat-name">sănătate</span>
+            <span class="cat-count" id="catHealth">0</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="main">
+
+      <div class="top-bar">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="caută taskuri..." />
+        </div>
+        <button class="add-btn" id="openModalBtn">+ task nou</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">toate</button>
+        <button class="filter-btn" data-filter="active">active</button>
+        <button class="filter-btn" data-filter="done">finalizate</button>
+        <div class="filter-spacer"></div>
+        <button class="clear-btn" id="clearDoneBtn">șterge finalizate</button>
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">◌</div>
+        <p id="emptyText">niciun task adăugat încă</p>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>task nou</h2>
+        <button class="modal-close" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label>titlu *</label>
+          <input type="text" id="taskTitleInput" placeholder="ce ai de făcut?" maxlength="100" />
+        </div>
+
+        <div class="form-group">
+          <label>descriere</label>
+          <textarea id="taskDescInput" placeholder="detalii opționale..." rows="2"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>categorie</label>
+            <select id="taskCatInput">
+              <option value="work">💼 muncă</option>
+              <option value="personal">🌿 personal</option>
+              <option value="shopping">🛍️ cumpărături</option>
+              <option value="health">❤️ sănătate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>prioritate</label>
+            <select id="taskPriorityInput">
+              <option value="low">🟢 mică</option>
+              <option value="medium" selected>🟡 normală</option>
+              <option value="high">🔴 urgentă</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>dată limită</label>
+          <input type="date" id="taskDeadlineInput" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelModalBtn">anulează</button>
+        <button class="btn-save" id="saveTaskBtn">salvează task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
